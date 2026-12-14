@@ -998,13 +998,73 @@ code {{ background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.
 
 
 # ── 메인 ───────────────────────────────────────────────
+# ── 굿뉴스 사이트 일시 장애 대비: 몇 분 기다렸다가 다시 가져오기 ──────────
+# 새벽 3시대에 가끔(2026-09-27, 11-17, 12-15) 굿뉴스 사이트가 본문 없는 페이지를
+# 돌려줘서 성무일도 3종과 복음이 모두 실패한 적이 있다(같은 실행의 날씨·뉴스는 정상).
+# get_liturgy 안의 재시도는 5초 간격이라 이런 장애를 넘기지 못하므로,
+# 여기서 분 단위로 기다렸다가 실패한 항목만 다시 가져온다.
+SITE_RETRY_ROUNDS = 4      # 처음 1번 + 재시도 3번
+SITE_RETRY_WAIT   = 5 * 60 # 재시도 사이 대기(초)
+
+
+def _liturgy_ok(text):
+    return bool(text) and len(text) >= 200 and "찾지 못했습니다" not in text and "오류:" not in text
+
+
+def _gospel_ok(g):
+    g = g or {}
+    return bool(g.get("gospel")) and not str(g.get("reading1", "")).startswith("복음 오류")
+
+
+def fetch_catholic_with_retry():
+    """성무일도 3종 + 복음 3종을 가져온다.
+
+    아침기도나 오늘 복음이 실패하면(=사이트 전체 장애로 보이는 경우) 몇 분 기다렸다가
+    실패한 항목만 다시 가져온다. 끝기도만 실패하는 날(토요일 등)처럼 사이트 장애가 아닌
+    경우에는 기다리지 않는다.
+    """
+    import time
+    jobs = {
+        "liturgy_morning":    (lambda: get_liturgy("morning"), _liturgy_ok),
+        "liturgy_evening":    (lambda: get_liturgy("evening"), _liturgy_ok),
+        "liturgy_night":      (lambda: get_liturgy("night"),   _liturgy_ok),
+        "gospel":             (lambda: get_gospel(today),       _gospel_ok),
+        "gospel_tomorrow":    (lambda: get_gospel(tomorrow),    _gospel_ok),
+        "gospel_next_sunday": (lambda: get_gospel(next_sunday), _gospel_ok),
+    }
+    results = {}
+    pending = list(jobs)
+    for rnd in range(1, SITE_RETRY_ROUNDS + 1):
+        for key in pending:
+            results[key] = jobs[key][0]()
+        pending = [k for k in jobs if not jobs[k][1](results[k])]
+        if not pending:
+            print(f"굿뉴스 항목: {rnd}번째 시도에서 모두 성공")
+            break
+        site_down = ("liturgy_morning" in pending) or ("gospel" in pending)
+        if not site_down:
+            print(f"굿뉴스 항목: 일부만 실패({', '.join(pending)}) - 사이트 장애가 아니므로 기다리지 않음")
+            break
+        if rnd < SITE_RETRY_ROUNDS:
+            print(f"굿뉴스 사이트 장애로 보임 ({rnd}번째 시도 실패: {', '.join(pending)}) "
+                  f"- {SITE_RETRY_WAIT // 60}분 뒤 다시 시도")
+            time.sleep(SITE_RETRY_WAIT)
+        else:
+            print(f"굿뉴스 항목: {SITE_RETRY_ROUNDS}번 시도했지만 실패({', '.join(pending)}) - 마지막 결과 사용")
+    return results
+
+
 def main():
+    global now
     print("리포트 생성 시작...")
 
-    # 성무일도 3종 (아침/저녁/끝) — 한 번씩만 가져오기
-    liturgy_morning = get_liturgy("morning")
-    liturgy_evening = get_liturgy("evening")
-    liturgy_night   = get_liturgy("night")
+    # 성무일도 3종 + 복음 3종 (굿뉴스 사이트 장애 시 몇 분 간격으로 재시도)
+    catholic = fetch_catholic_with_retry()
+    # 재시도로 시간이 지났을 수 있으므로 생성 시각을 지금으로 갱신
+    now = datetime.datetime.now(KST)
+    liturgy_morning = catholic["liturgy_morning"]
+    liturgy_evening = catholic["liturgy_evening"]
+    liturgy_night   = catholic["liturgy_night"]
 
     report = {
         "date":            today.strftime("%Y-%m-%d"),
@@ -1014,9 +1074,9 @@ def main():
         "liturgy_morning": liturgy_morning,
         "liturgy_evening": liturgy_evening,
         "liturgy_night":   liturgy_night,
-        "gospel":          get_gospel(today),
-        "gospel_tomorrow": get_gospel(tomorrow),
-        "gospel_next_sunday":      get_gospel(next_sunday),
+        "gospel":          catholic["gospel"],
+        "gospel_tomorrow": catholic["gospel_tomorrow"],
+        "gospel_next_sunday":      catholic["gospel_next_sunday"],
         "gospel_next_sunday_date": next_sunday.strftime("%Y-%m-%d"),
         "calendar": {
             "yesterday": get_calendar_events(yesterday),
