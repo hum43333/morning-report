@@ -1,8 +1,8 @@
 {
   "date": "2026-12-26",
-  "generated_at": "2026-12-26 06:18:12",
+  "generated_at": "2026-12-26 06:56:36",
   "weather": {
-    "morning": "눈 (가벼운 눈, 1°C)",
+    "morning": "눈 (가벼운 눈, 0°C)",
     "afternoon": "눈 (가벼운 눈, 1°C)",
     "evening": "흐림 (구름조금, -3°C)"
   },
@@ -57,12 +57,14 @@
       "스카프 두른 멋진 늑대가 말을 걸었다 [.txt]"
     ],
     "chosun": [
-      "크리스마스에도 쉬지 않았다…TV로 우승 지켜본 1R 출신 필승 카드, 한국시리즈 2연패 위해 구슬땀",
-      "[산업X파일] 손톱만 한 거북이 뭐길래... 행운템에 지갑 여는 2030",
-      "창동역 일대 재건축 속도… 1만4000가구서 2만가구로"
+      "401억 계약하고 아웃카운트 고작 7개→시즌 아웃…그런데 美는 여전히 ‘슈퍼 에이스’를 믿는다",
+      "트위터 못 놓는 ‘유아 정치’… 숙의 없애고 양극화 불러",
+      "'5억→FA 무산' 연봉 칼바람은 기정사실…3군 전전했던 롯데 유일 잠수함, 백의종군 기회 있을까"
     ],
     "donga": [
-      "오류: HTTPSConnectionPool(host='rss.donga.com', port=443): Max retries exceeded with url: /total.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='rss.donga.com', port=443) at 0x7fb8ef643550>, 'Connection to rss.donga.com timed out. (connect timeout=10)'))"
+      "진짜 오은영 맞나…19㎏ 감량 후 얼굴 확 갸름해졌다",
+      "서인영 오늘 교회에서 결혼 한다…6살 연상 사업가",
+      "13㎏ 감량에 안면거상 효과…배윤정 만난 가인 “언니 예뻐졌다”"
     ]
   }
 }
