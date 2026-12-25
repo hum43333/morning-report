@@ -1,8 +1,8 @@
 {
   "date": "2026-12-26",
-  "generated_at": "2026-12-26 05:31:37",
+  "generated_at": "2026-12-26 06:18:12",
   "weather": {
-    "morning": "눈 (눈, 0°C)",
+    "morning": "눈 (가벼운 눈, 1°C)",
     "afternoon": "눈 (가벼운 눈, 1°C)",
     "evening": "흐림 (구름조금, -3°C)"
   },
@@ -52,19 +52,17 @@
   },
   "news": {
     "hankyoreh": [
+      "릴스 넘기듯 사주 탐색, 점집 대신 AI 사주 찾는 청년층들…명령어 꿀팁 공유도",
       "그림책의 미래를 함께하는 출판사의 시대정신 [.txt]",
-      "스카프 두른 멋진 늑대가 말을 걸었다 [.txt]",
-      "끈끈이 쥐덫을 꽃 무더기로 만들었어! [.txt]"
+      "스카프 두른 멋진 늑대가 말을 걸었다 [.txt]"
     ],
     "chosun": [
-      "내 나이 75세, 실버타운에서 평생 마지막 사랑을 만났다",
-      "교황 “우크라·가자·수단... 세상의 어둠 밝히러 예수가 오셨다”",
-      "쟁여 두세요, 한국 기업 ‘벡셀’ 건전지 20개 특별 단독 최저가"
+      "크리스마스에도 쉬지 않았다…TV로 우승 지켜본 1R 출신 필승 카드, 한국시리즈 2연패 위해 구슬땀",
+      "[산업X파일] 손톱만 한 거북이 뭐길래... 행운템에 지갑 여는 2030",
+      "창동역 일대 재건축 속도… 1만4000가구서 2만가구로"
     ],
     "donga": [
-      "진짜 오은영 맞나…19㎏ 감량 후 얼굴 확 갸름해졌다",
-      "서인영 오늘 교회에서 결혼 한다…6살 연상 사업가",
-      "13㎏ 감량에 안면거상 효과…배윤정 만난 가인 “언니 예뻐졌다”"
+      "오류: HTTPSConnectionPool(host='rss.donga.com', port=443): Max retries exceeded with url: /total.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='rss.donga.com', port=443) at 0x7fb8ef643550>, 'Connection to rss.donga.com timed out. (connect timeout=10)'))"
     ]
   }
 }
